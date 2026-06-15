@@ -2,7 +2,11 @@ import Groq from "groq-sdk";
 import { NextRequest, NextResponse } from "next/server";
 import { ExplainResponse } from "@/app/types";
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+// Instantiated lazily inside the handler so the missing-key check
+// runs at request time (runtime), not during next build (build time).
+function getGroq() {
+  return new Groq({ apiKey: process.env.GROQ_API_KEY });
+}
 
 const SYSTEM_PROMPT = `You are a systems-programming expert. When given a CLI command (Linux, Docker, or Kubernetes), explain what happens behind the scenes.
 
@@ -61,7 +65,7 @@ export async function POST(req: NextRequest) {
 
     const trimmed = command.trim().slice(0, 500);
 
-    const chat = await groq.chat.completions.create({
+    const chat = await getGroq().chat.completions.create({
       model: "llama-3.3-70b-versatile",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
