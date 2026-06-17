@@ -6,6 +6,8 @@ import { ExplainResponse } from "@/app/types";
 import CommandInput from "@/app/components/CommandInput";
 import StepCard from "@/app/components/StepCard";
 import FlowDiagram from "@/app/components/FlowDiagram";
+import ExpectedOutput from "@/app/components/ExpectedOutput";
+import Alternatives from "@/app/components/Alternatives";
 
 export default function Home() {
   const [loading, setLoading] = useState(false);
@@ -63,7 +65,7 @@ export default function Home() {
         {loading && (
           <div className="space-y-4 animate-pulse">
             <div className="h-5 w-3/4 rounded-lg bg-zinc-800" />
-            {[...Array(4)].map((_, i) => (
+            {[...Array(5)].map((_, i) => (
               <div key={i} className="h-24 rounded-xl bg-zinc-800/70" />
             ))}
           </div>
@@ -72,6 +74,7 @@ export default function Home() {
         {/* Results */}
         {result && !loading && (
           <div className="space-y-8">
+
             {/* Echoed command + summary */}
             <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-5 space-y-2">
               <div className="flex items-center gap-2 font-mono text-sm">
@@ -80,6 +83,9 @@ export default function Home() {
               </div>
               <p className="text-zinc-400 text-sm leading-relaxed">{result.summary}</p>
             </div>
+
+            {/* Expected output */}
+            <ExpectedOutput output={result.expected_output} />
 
             {/* Layer legend */}
             <div className="flex flex-wrap gap-4 text-xs">
@@ -112,6 +118,10 @@ export default function Home() {
                 <FlowDiagram steps={result.steps} />
               </div>
             </div>
+
+            {/* Alternatives */}
+            <Alternatives alternatives={result.alternatives} />
+
           </div>
         )}
 
